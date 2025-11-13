@@ -48,6 +48,32 @@
             <li><a href="index.php"><i class="fa fa-home"></i> HALAMAN DEPAN</a></li>
             <li><a href="data.php"><i class="fa fa-list-ul"></i> DATA JASA WEB</a></li>
             <li><a href="peta.php"><i class="fa fa-map-marker"></i> PETA PERSEBARAN JASA WEB</a></li>
+            <li class="dropdown">
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                <i class="fa fa-shopping-cart"></i> TOKO ONLINE <b class="caret"></b>
+              </a>
+              <ul class="dropdown-menu">
+                <li><a href="produk.php"><i class="fa fa-shopping-bag"></i> Katalog Produk</a></li>
+                <li><a href="keranjang.php"><i class="fa fa-shopping-cart"></i> Keranjang Belanja
+                  <?php 
+                  if(isset($_SESSION)) {
+                    $session_id = session_id();
+                    $sql_cart = "SELECT SUM(jumlah) as total FROM keranjang WHERE session_id = '$session_id'";
+                    $result_cart = mysqli_query($koneksi, $sql_cart);
+                    if($row_cart = mysqli_fetch_assoc($result_cart)) {
+                      $cart_count = $row_cart['total'] ? $row_cart['total'] : 0;
+                      if($cart_count > 0) {
+                        echo '<span class="badge">' . $cart_count . '</span>';
+                      }
+                    }
+                  }
+                  ?>
+                </a></li>
+                <li><a href="transaksi.php"><i class="fa fa-list"></i> Daftar Transaksi</a></li>
+                <li class="divider"></li>
+                <li><a href="admin_produk.php"><i class="fa fa-cogs"></i> Admin Produk</a></li>
+              </ul>
+            </li>
             <li><a href="about.php" data-toggle="modal" data-target="#about"><i class="fa fa-user"></i> ABOUT</a></li>
           </ul>
         </div><!-- /.navbar-collapse -->
